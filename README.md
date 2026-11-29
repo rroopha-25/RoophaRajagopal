@@ -56,7 +56,7 @@ Smaller things sit just below: Golu Nights, the SizeKey app (coming soon) and Cr
 Four polaroid-style pictures: my own pen doodles, and coloring pages I love filling in. Tap one to see it bigger.
 
 ### These days
-What I'm doing outside of work right now: building a tiny Kyoto bookstore, kickboxing, solving murder-mystery puzzle books and painting.
+What I'm doing outside of work right now: building a tiny Kyoto bookstore, kickboxing, solving Murdles (murder-mystery logic puzzles) and painting.
 
 ### 3. A little about me
 A short, human introduction and a little ID card: my photo, what I studied, my certifications, what I do off the clock and what I'm building now. Turn the card over to see the five places I've worked, with a link to my full resume.
