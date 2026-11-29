@@ -52,6 +52,9 @@ Every project also has its own short story. Tap the question or **Read the story
 
 Smaller things sit just below: Golu Nights, the SizeKey app (coming soon) and Create a Bill, my very first program.
 
+### From my sketchbook
+Four polaroid-style pictures: my own pen doodles, and coloring pages I love filling in. Tap one to see it bigger.
+
 ### 3. A little about me
 A short, human introduction and a little ID card: my photo, what I studied, my certifications, what I do off the clock and what I'm building now. Turn the card over to see the five places I've worked, with a link to my full resume.
 
