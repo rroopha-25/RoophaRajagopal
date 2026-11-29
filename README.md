@@ -1,5 +1,7 @@
 # Roopha Rajagopal
 
+**[roopharajagopal.com](https://roopharajagopal.com)**
+
 *A curious girl's corner of the internet. Small, kind things, built one question at a time.*
 
 ![The home page: "I build small, kind things, one question at a time."](screenshots/home.jpg)
