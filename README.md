@@ -54,7 +54,7 @@ Smaller things sit just below: Golu Nights, the SizeKey app (coming soon) and Cr
 A short, human introduction and a little ID card: my photo, what I studied, my certifications, what I do off the clock and what I'm building now. Turn the card over to see the five places I've worked, with a link to my full resume.
 
 ### 4. Letters
-My three newest letters on Medium, to the people I love and to the girl I used to be. New posts appear here on their own.
+My three newest letters, from Medium and my Substack *Roo in Wonderland*, to the people I love and to the girl I used to be. New posts appear here on their own.
 
 ### 5. Say hi
 It ends the way it began, with a question: *Have a question for me?* Visitors can type one straight into a little box, which opens their email app addressed to me. The box suggests questions while it waits.
@@ -79,4 +79,4 @@ When a new project is ready, it joins the thread with its own question. Projects
 
 ---
 
-Made by Roopha Rajagopal · [LinkedIn](https://www.linkedin.com/in/rroopharajagopal) · [Medium](https://medium.com/@rroopha2026)
+Made by Roopha Rajagopal · [LinkedIn](https://www.linkedin.com/in/rroopharajagopal) · [Medium](https://medium.com/@rroopha2026) · [Substack](https://rooinwonderland.substack.com)

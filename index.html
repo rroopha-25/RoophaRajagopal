@@ -326,14 +326,14 @@ body.lock{overflow:hidden}
 </div></section>
 
 <section class="band" id="letters"><div class="wrap two">
-  <div><h2>I also write letters</h2><p style="margin-top:14px">To the people I love, and to the girl I used to be.</p></div>
+  <div><h2>I also write letters</h2><p style="margin-top:14px">To the people I love, and to the girl I used to be. On Medium and on my Substack, Roo in Wonderland.</p></div>
   <div>
     <ul class="letters" id="letters-list">
       <li><a href="https://medium.com/@rroopha2026/to-the-little-girl-who-always-believed-in-magic-cdfb150fdd34"><b>To the Little Girl Who Always Believed in Magic</b><span>Oct 2026</span></a></li>
       <li><a href="https://medium.com/@rroopha2026/what-if-life-is-taking-me-somewhere-better-than-i-imagined-6f0734f50808"><b>What If Life Is Taking Me Somewhere Better Than I Imagined?</b><span>Nov 2026</span></a></li>
       <li><a href="https://medium.com/@rroopha2026/awareness-the-art-of-understanding-before-acting-bf63464a3cdd"><b>Awareness: The Art of Understanding Before Acting</b><span>Nov 2026</span></a></li>
     </ul>
-    <div class="btns"><a class="btn" href="https://medium.com/@rroopha2026">All letters on Medium</a></div>
+    <div class="btns"><a class="btn" href="https://rooinwonderland.substack.com">Read Roo in Wonderland</a><a class="btn" href="https://medium.com/@rroopha2026">All letters on Medium</a></div>
   </div>
 </div></section>
 
@@ -346,10 +346,10 @@ body.lock{overflow:hidden}
     <button type="submit" class="btn solid">Send it</button>
   </form>
   <p class="asknote" id="asknote" aria-live="polite">It opens your email app, addressed to rroopha2026@outlook.com.</p>
-  <div class="btns"><a class="btn" href="https://www.linkedin.com/in/rroopharajagopal">Say hi on LinkedIn</a><a class="btn" href="https://github.com/rroopha-25">GitHub</a><a class="btn" href="https://medium.com/@rroopha2026">Medium</a></div>
+  <div class="btns"><a class="btn" href="https://www.linkedin.com/in/rroopharajagopal">Say hi on LinkedIn</a><a class="btn" href="https://github.com/rroopha-25">GitHub</a><a class="btn" href="https://medium.com/@rroopha2026">Medium</a><a class="btn" href="https://rooinwonderland.substack.com">Substack</a></div>
 </div></section>
 
-<footer><div class="wrap"><span>© 2026 Roopha Rajagopal</span><nav><a href="privacy.html">Privacy</a><a href="Roopha_Rajagopal_Resume_2026.pdf">Resume</a><a href="https://www.linkedin.com/in/rroopharajagopal">LinkedIn</a><a href="https://github.com/rroopha-25">GitHub</a></nav></div></footer>
+<footer><div class="wrap"><span>© 2026 Roopha Rajagopal</span><nav><a href="privacy.html">Privacy</a><a href="Roopha_Rajagopal_Resume_2026.pdf">Resume</a><a href="https://www.linkedin.com/in/rroopharajagopal">LinkedIn</a><a href="https://github.com/rroopha-25">GitHub</a><a href="https://medium.com/@rroopha2026">Medium</a><a href="https://rooinwonderland.substack.com">Substack</a></nav></div></footer>
 
 <div class="consent" id="consent" role="region" aria-label="Analytics choice" hidden><p>I use Google Analytics to see how many people visit and which projects they open. Is that OK? <a href="privacy.html">Privacy</a></p><div><button type="button" class="yes" id="cYes">Yes, that's fine</button><button type="button" id="cNo">No thanks</button></div></div>
 <script>
@@ -492,17 +492,18 @@ if(!seen&&!still&&!location.hash){n.hidden=false;document.body.classList.add('lo
  n.addEventListener('click',()=>{clearTimeout(t);done()});
 }else n.remove();
 }
-/* Letters: show the newest Medium posts automatically; the hand-written list above stays if Medium can't be reached */
+/* Letters: newest posts from Medium and Substack, mixed by date; the hand-written list stays if neither can be reached */
 {
 const list=document.getElementById('letters-list');
-const feed='https://medium.com/feed/@rroopha2026';
+const feeds=[['Medium','https://medium.com/feed/@rroopha2026'],['Substack','https://rooinwonderland.substack.com/feed']];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const fmt=d=>{const t=new Date(String(d).replace(' ','T'));return isNaN(t)?'':t.toLocaleDateString('en-US',{month:'short',year:'numeric'})};
-fetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(feed)).then(r=>r.ok?r.json():null).then(d=>{
- if(!d||d.status!=='ok'||!Array.isArray(d.items)||!d.items.length)return;
- const items=d.items.slice(0,3);
- list.innerHTML=items.map(it=>`<li><a href="${esc(String(it.link).split('?')[0])}"><b>${esc(it.title)}</b><span>${fmt(it.pubDate)}</span></a></li>`).join('');
-}).catch(()=>{});
+const when=d=>{const t=new Date(String(d).replace(' ','T')+'Z');return isNaN(t)?0:t.getTime()};
+const fmt=ms=>ms?new Date(ms).toLocaleDateString('en-US',{month:'short',year:'numeric'}):'';
+Promise.all(feeds.map(([src,url])=>fetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(url)).then(r=>r.ok?r.json():null).then(d=>d&&d.status==='ok'&&Array.isArray(d.items)?d.items.map(it=>({src,title:it.title,link:String(it.link).split('?')[0],t:when(it.pubDate)})):[]).catch(()=>[]))).then(all=>{
+ const items=all.flat().filter(x=>x.title&&x.link).sort((a,b)=>b.t-a.t).slice(0,3);
+ if(!items.length)return;
+ list.innerHTML=items.map(it=>`<li><a href="${esc(it.link)}"><b>${esc(it.title)}</b><span>${fmt(it.t)} · ${it.src}</span></a></li>`).join('');
+});
 }
 /* gentle settle: when scrolling stops, glide the nearest section so it sits fully on screen */
 {
