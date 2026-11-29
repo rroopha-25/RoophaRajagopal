@@ -242,6 +242,29 @@ body.lock{overflow:hidden}
 .contact .btns{margin-top:22px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media(max-width:560px){.askme{flex-direction:column;border-radius:20px}.askme input{min-height:48px}.askme .btn{justify-content:center}}
+
+/* SizeKey live demo */
+.trybtn{position:absolute;right:12px;bottom:12px;z-index:2;font:600 15px "Inter",sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--hi);color:#1d1f23;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.trybtn:hover,.trybtn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.demo{display:none;padding:18px 20px 16px;background:var(--bg);border-top:1px solid var(--line)}
+.shot.live img,.shot.live .trybtn{display:none}
+.shot.live .demo{display:flex;flex-direction:column;gap:12px}
+.demo .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg button{font:500 14px "Inter",sans-serif;min-height:36px;padding:0 14px;border:0;border-radius:999px;background:transparent;color:var(--soft);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seg button:focus-visible{outline:2px solid var(--hi)}
+.demo label{font-size:14px;color:var(--soft);display:flex;justify-content:space-between;gap:10px}
+.demo label b{color:var(--ink);font-weight:600;white-space:nowrap}
+.demo input[type=range]{width:100%;accent-color:#e0aa10;height:28px}
+.tiles{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:8px}
+.tile{border:1px solid var(--line);border-radius:12px;padding:8px 10px;text-align:center}
+.tile small{display:block;font-size:12px;color:var(--soft)}
+.tile b{display:block;font:400 clamp(20px,2.2vw,26px)/1.15 "Fraunces",Georgia,serif;color:var(--ink);white-space:nowrap}
+.dnote{font-size:13px;color:var(--soft);margin:0;line-height:1.45}
+.dnote a{color:var(--ink)}
+.demo .back{align-self:flex-start;font:500 13px "Inter",sans-serif;background:none;border:0;color:var(--soft);text-decoration:underline;cursor:pointer;padding:4px 0}
+@media(max-width:800px){.demo{aspect-ratio:auto}.tile b{font-size:21px}}
 @media(prefers-reduced-motion:reduce){.thread .star svg,.qa.seen::before{animation:none}.photo .ring rect{animation:none;stroke-dashoffset:0}.qa .shot{transform:none!important}.spark{display:none}}
 @media(prefers-reduced-motion:reduce){.idc .in,.env .flapg,.env .letter{transition:none}.story{animation:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.qa .ask span{transition:none}.thread .fill{transition:none}}
@@ -427,6 +450,49 @@ f.addEventListener('submit',e=>{e.preventDefault();const v=q.value.trim();
  if(window.__ga)gtag('event','question_sent');
 });
 q.addEventListener('input',()=>{note.textContent='It opens your email app, addressed to rroopha2026@outlook.com.'});
+}
+
+/* SizeKey live demo (charts from SizeKey) */
+{
+const card=document.getElementById('p-sizekey');
+if(card){
+const shot=card.querySelector('.shot');
+const IN2CM=2.54,mid=(v,t)=>v.map((x,i)=>i<v.length-1?(x+v[i+1])/2:x+t),inchUB=(s,c,st=2)=>Array.from({length:c},(_,k)=>(s+st*k+st/2)*IN2CM),seq=(s,c,st)=>Array.from({length:c},(_,k)=>String(s+st*k));
+const WB=[81,84,86.5,89,91.5,95,98.5,102,106,111,116],INL=['XS','S','M','L','XL','XXL','3XL','4XL','5XL'],WL=['XS','S','M','L','XL','XXL','3XL'];
+const MT=[89,95,103,110,118,126,133,141];
+const pick=(by,x)=>{let i=by.findIndex(u=>x<=u),over=false;if(i<0){i=by.length-1;over=true}return {i,over,edge:!over&&(by[i]-x)<1}};
+const half=x=>Math.round(x*2)/2,fmt=x=>Number.isInteger(x)?String(x):x.toFixed(1);
+const shoe=(kind,cm)=>{const ins=cm/IN2CM,eu=String(Math.round((cm+1.5)*1.5));let us=Math.max(1,kind==='W'?half(3*ins-21):half(3*ins-22.5));const uk=Math.max(1,us-(kind==='W'?2:1));return [['India',fmt(uk)],['US',fmt(us)],['UK',fmt(uk)],['EU',eu]]};
+const st={who:'W',what:'top',unit:'cm',v:{Wtop:90,Mtop:98,Wshoe:23.5,Mshoe:26.5}};
+const R={Wtop:[76,124,.5],Mtop:[84,140,.5],Wshoe:[21,28,.1],Mshoe:[23,31,.1]};
+const demo=document.createElement('div');demo.className='demo';demo.id='skdemo';
+demo.innerHTML=`<div class="row"><span class="seg" role="group" aria-label="Who"><button type="button" data-k="who" data-v="W">Women</button><button type="button" data-k="who" data-v="M">Men</button></span><span class="seg" role="group" aria-label="What"><button type="button" data-k="what" data-v="top">Tops</button><button type="button" data-k="what" data-v="shoe">Shoes</button></span><span class="seg" role="group" aria-label="Units"><button type="button" data-k="unit" data-v="cm">cm</button><button type="button" data-k="unit" data-v="in">in</button></span></div>
+<label for="skr"><span id="skl"></span><b id="skv"></b></label><input type="range" id="skr">
+<div class="tiles" id="skt" aria-live="polite"></div><p class="dnote" id="skn"></p>
+<button type="button" class="back" id="skback">← Back to the picture</button>`;
+shot.appendChild(demo);
+const btn=document.createElement('button');btn.type='button';btn.className='trybtn';btn.textContent='Try it here';shot.appendChild(btn);
+const $=id=>demo.querySelector('#'+id);
+const render=()=>{
+ const key=st.who+st.what,[mn,mx,step]=R[key],x=st.v[key],r=$('skr');
+ r.min=mn;r.max=mx;r.step=step;r.value=x;
+ const name=st.what==='shoe'?'Foot length':(st.who==='W'?'Bust':'Chest');
+ $('skl').textContent=name;$('skv').textContent=st.unit==='cm'?(st.what==='shoe'?x.toFixed(1):Math.round(x))+' cm':(x/IN2CM).toFixed(st.what==='shoe'?1:1)+' in';
+ r.setAttribute('aria-valuetext',$('skv').textContent);
+ let tiles,note='';
+ if(st.what==='shoe'){tiles=shoe(st.who,x);note='Based on foot length, heel to longest toe.'}
+ else if(st.who==='W'){const a=pick(inchUB(32,9),x),b=pick([84.5,90,97,104,111,119,127],x),c=pick(mid(WB,4),x);tiles=[['India',INL[a.i]],['US',WL[b.i]+' · '+seq(0,11,2)[c.i]],['UK',seq(4,11,2)[c.i]],['EU',seq(30,11,2)[c.i]]];note=(a.over||b.over||c.over)?'That\'s past the end of the chart, so try the largest size and check the brand\'s guide.':(a.edge||b.edge||c.edge)?'You\'re right between two sizes, so size up for a relaxed fit.':''}
+ else{const a=pick(MT,x);tiles=[['India',['XS (36)','S (38)','M (40)','L (42)','XL (44)','XXL (46)','3XL (48)','4XL (50)'][a.i]],['US',['XS','S','M','L','XL','XXL','3XL','4XL'][a.i]]];note=a.over?'That\'s past the end of the chart, so check the brand\'s guide.':a.edge?'You\'re right between two sizes, so size up for a relaxed fit.':''}
+ $('skt').style.setProperty('--n',tiles.length);
+ $('skt').innerHTML=tiles.map(([k,v])=>`<div class="tile"><small>${k}</small><b>${v}</b></div>`).join('');
+ $('skn').innerHTML=(note?note+' ':'')+'Brands vary, and the full app adjusts for 140+ of them. <a href="https://sizekey.netlify.app">Open SizeKey</a>';
+ demo.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',st[b.dataset.k]===b.dataset.v));
+};
+demo.addEventListener('click',e=>{const b=e.target.closest('.seg button');if(b){st[b.dataset.k]=b.dataset.v;render()}});
+$('skr').addEventListener('input',e=>{st.v[st.who+st.what]=parseFloat(e.target.value);render()});
+btn.addEventListener('click',()=>{shot.classList.add('live');render();$('skr').focus({preventScroll:true});if(window.__ga)gtag('event','demo_open',{project:'sizekey'})});
+$('skback').addEventListener('click',()=>{shot.classList.remove('live');btn.focus({preventScroll:true})});
+}
 }
 /* project stories */
 {

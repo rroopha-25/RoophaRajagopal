@@ -46,6 +46,8 @@ Each project gets a screen of its own. A thin line runs down the left side and f
 | How do you tell a billion people why they light a lamp? | **The Story of Light**: Diwali told in Pattachitra paintings |
 | Why can't a grocery app shop for your doctor's advice? | **Health-Aware Grocery**: a design case study |
 
+SizeKey has a **Try it here** button: the picture turns into a tiny working version where you slide to your bust, chest or foot size and see it in Indian, US, UK and EU sizes, using the same charts as the real app.
+
 Every project also has its own short story. Tap the question or **Read the story** to open it: the problem, who it's for, what I made, the choices that mattered, and where it is now. You can move from one story to the next without going back.
 
 Smaller things sit just below: Golu Nights, the SizeKey app (coming soon) and Create a Bill, my very first program.
