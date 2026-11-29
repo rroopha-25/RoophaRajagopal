@@ -55,11 +55,11 @@ Smaller things sit just below: Golu Nights, the SizeKey app (coming soon) and Cr
 ### From my sketchbook
 Four polaroid-style pictures: my own pen doodles, and coloring pages I love filling in. Tap one to see it bigger.
 
-### These days
+### Now
 What I'm doing outside of work right now: building a tiny Kyoto bookstore, kickboxing, solving Murdles (murder-mystery logic puzzles) and painting.
 
 ### 3. A little about me
-A short, human introduction and a little ID card: my photo, what I studied, my certifications, what I do off the clock and what I'm building now. Turn the card over to see the five places I've worked, with a link to my full resume.
+A short, human introduction and a little ID card: my photo, what I studied, my certifications, what I do off the clock, what I'm into now and my next focus. Turn the card over to see the five places I've worked, with a link to my full resume.
 
 ### 4. Letters
 My three newest letters, from Medium and my Substack *Roo in Wonderland*, to the people I love and to the girl I used to be. New posts appear here on their own.
