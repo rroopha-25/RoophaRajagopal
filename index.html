@@ -283,6 +283,19 @@ body.lock{overflow:hidden}
 .skview .x{position:absolute;top:14px;right:14px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:#1d1f23;font-size:24px;cursor:pointer}
 @media(max-width:800px){.sk{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.sk span{font-size:15px}}
 @media(max-width:380px){header nav{gap:4px 10px}header nav a{font-size:13.5px}}
+.now .head2{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px 40px;margin-bottom:30px}
+.now h2{font-size:clamp(32px,3.6vw,44px)}
+.now .head2 p{margin:0;color:var(--soft);max-width:30em}
+.now .upd{display:block;font-size:14px;margin-top:4px}
+.nowl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.nowl li{border:1px solid var(--line);border-radius:18px;padding:22px 20px;transition:border-color .3s,transform .3s}
+.nowl li:hover{border-color:var(--ink);transform:translateY(-3px)}
+.ni{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:color-mix(in srgb,var(--hi) 22%,transparent);margin-bottom:16px}
+.ni svg{width:30px;height:30px;fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.nowl h3{font:400 21px/1.2 "Fraunces",Georgia,serif;letter-spacing:-.01em;margin:0 0 8px}
+.nowl p{margin:0;color:var(--soft);font-size:16px}
+@media(max-width:900px){.nowl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.nowl{grid-template-columns:minmax(0,1fr);gap:12px}.nowl li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;padding:18px}.ni{grid-row:span 2;margin:0;width:50px;height:50px}.nowl h3{font-size:19px;margin:0}}
 @media(prefers-reduced-motion:reduce){.thread .star svg,.qa.seen::before{animation:none}.photo .ring rect{animation:none;stroke-dashoffset:0}.qa .shot{transform:none!important}.spark{display:none}}
 @media(prefers-reduced-motion:reduce){.idc .in,.env .flapg,.env .letter{transition:none}.story{animation:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.qa .ask span{transition:none}.thread .fill{transition:none}}
@@ -339,6 +352,11 @@ body.lock{overflow:hidden}
   </ul>
 </div></section>
 <div class="skview" id="skview" role="dialog" aria-modal="true" aria-label="Sketch" hidden><figure><img id="skimg" alt=""><figcaption id="skcap"></figcaption></figure><button type="button" class="x" id="skx" aria-label="Close">×</button></div>
+
+<section class="band now" id="now"><div class="wrap">
+  <div class="head2"><h2>These days</h2><p>What I'm doing, and looking forward to, outside of work. <span class="upd">Updated November 2026</span></p></div>
+  <ul class="nowl"><li><span class="ni"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40V18l16-10 16 10v22z"/><path d="M8 18h32M14 40V26h8v14M28 26h7v7h-7z"/><path d="M4 40h40"/></svg></span><h3>Building a tiny Kyoto bookstore</h3><p>A miniature book nook, one tiny shelf and lantern at a time.</p></li><li><span class="ni"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 22c0-8 5-13 13-13s12 5 12 12v8c0 6-4 10-10 10H20c-4 0-6-3-6-7z"/><path d="M14 26c-4 0-7 2-7 6s3 6 7 6M20 39v5h14v-5M23 9c0 5 2 8 6 9"/></svg></span><h3>Kickboxing classes</h3><p>Learning to throw a proper punch, and to breathe through the hard rounds.</p></li><li><span class="ni"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="20" cy="20" r="11"/><path d="M28 28l12 12"/><path d="M16 17c1-2 3-3 5-3"/></svg></span><h3>Solving murder mysteries</h3><p>Puzzle books where I play detective, and the clues are hidden in the pages.</p></li><li><span class="ni"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M38 6L20 26"/><path d="M20 26c-3-3-9-2-10 4-1 4-3 7-6 8 6 2 14 1 17-3 2-3 2-6-1-9z"/><path d="M33 11l4 4"/></svg></span><h3>Painting</h3><p>Picking up brushes again, and letting the colours lead.</p></li></ul>
+</div></section>
 <section class="band" id="about"><div class="wrap two">
   <div>
     <h2>A little about me</h2>
