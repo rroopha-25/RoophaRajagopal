@@ -444,6 +444,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a||!wind
 const P=[
  {q:'Why is a Medium in one store a Large in the next?',kind:'Website',name:'SizeKey',img:'sizekey',text:'Measure once and see your size in every brand, for the whole family. Clothes, innerwear, shoes and diapers, across Indian, US, UK and EU charts.',live:['https://sizekey.netlify.app','Visit SizeKey'],code:'https://github.com/rroopha-25/SizeKey'},
  {q:'What if a toddler could bang on a laptop and nothing broke?',kind:'Game for ages 1 to 3',name:'Tiny Keys',img:'tinykeys',text:'Every key shows a big picture, says a word out loud and plays a note. The screen stays locked, so little hands can\'t close anything.',live:['https://rroopha-25.github.io/Tiny-keys/','Play Tiny Keys'],code:'https://github.com/rroopha-25/Tiny-keys'},
+ {q:'What if screen time could help a toddler learn to write?',kind:'Learning app for ages 1 to 4',name:'Little Letters',img:'littleletters',text:'A calm, ad-free tracing app. Little ones trace letters, numbers and shapes in English, Tamil, Hindi and Spanish, hear each letter out loud, and play two small games.',live:['https://rroopha-25.github.io/Little-Letters/','Open Little Letters'],code:'https://github.com/rroopha-25/Little-Letters'},
  {q:'Why apply to jobs that could never sponsor you?',kind:'Chrome extension',name:'Pathfinder',img:'pathfinder',text:'For international job seekers. On any job post it shows whether the company can sponsor you, how your resume fits, and who to message.',live:['https://chromewebstore.google.com/detail/abmjmkgdmifpioikgdlegdkgklohbfoh','Add to Chrome'],code:'https://github.com/rroopha-25/pathfinder'},
  {q:'What if a letter could wait years for the right moment?',kind:'Website',name:'Lettertide',img:'lettertide',text:'Write a letter to future you, to someone you love, or to Santa, who writes back. Simple enough for a child to finish alone.',live:['https://rroopha-25.github.io/Lettertide/','Write a letter'],code:'https://github.com/rroopha-25/Lettertide'},
  {q:'How do you tell a billion people why they light a lamp?',kind:'Website',name:'The Story of Light',img:'story',text:'The story of Diwali told in Odisha Pattachitra paintings, with a Listen button on every chapter and a map of the real places.',live:['https://rroopha-25.github.io/story-of-light/','Visit the website'],code:'https://github.com/rroopha-25/Story-of-Light'},
@@ -551,6 +552,12 @@ const close=()=>{v.hidden=true;document.body.classList.remove('lock');last&&last
 v.addEventListener('click',e=>{if(e.target===v||e.target.id==='skx')close()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!v.hidden)close()});
 }
+
+/* open outside links in a new tab */
+{
+const mark=root=>root.querySelectorAll('a[href^="http"]').forEach(a=>{if(a.hostname!==location.hostname){a.target='_blank';a.rel='noopener'}});
+mark(document);new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>n.querySelectorAll&&mark(n)))).observe(document.body,{childList:true,subtree:true});
+}
 /* project stories */
 {
 const S={
@@ -564,6 +571,11 @@ const S={
   made:'A safe keyboard playground. Every key shows a big picture, says something out loud and plays a note. Letters lead to words and real animal sounds, numbers count real things dropping onto the screen, and the space bar brings animals.',
   choices:['<b>Nothing breaks.</b> The screen locks and captures shortcut keys, so mashing can\'t close anything.','<b>Every press is rewarded,</b> so kids learn that what they do makes something happen.','<b>Calm and honest.</b> No ads, no sign-up, no data, and a bedtime mode and play timer to wind down.','<b>It always sounds musical,</b> because every note is tuned to a pentatonic scale, Raga Mohanam.'],
   now:'Free to play in Chrome or Edge, and it works offline after the first visit.'},
+ littleletters:{type:'Learning app for ages 1 to 4',status:'Live',for:'Toddlers and preschoolers, and the grown-ups handing them a phone',
+  problem:['A friend\'s toddler was getting too much passive screen time.','Most kids\' apps are loud, full of ads, or let a child tap away from the activity within seconds.'],
+  made:'A quiet tracing and play app. Children trace first with a glowing guide and numbered stroke order, then write from memory. It covers English capitals, small letters and numbers, Tamil, Hindi and Spanish, shapes, and the pre-writing lines the youngest children need, plus games like Shape Fit, Five Senses and Sound Pop.',
+  choices:['<b>Real grading.</b> Writing a P when asked for a B doesn\'t pass.','<b>Clear English narration:</b> the letter name, its sound, then "A for apple".','<b>Kid lock.</b> The screen stays on the activity until a grown-up solves a quick maths check.','<b>No ads, no sign-up, no tracking,</b> and falling stars when a child finishes.'],
+  now:'Live on the web and free. Next up: colours, counting, finger painting and tracing your own name.'},
  pathfinder:{type:'Chrome extension',status:'Beta',for:'International students job hunting on OPT',
   problem:['<b>Applying to jobs that can\'t sponsor them.</b> Postings are vague or silent, so hours go into jobs that were never possible.','<b>Sending the same resume everywhere,</b> when applicant tracking systems filter by the keywords each job needs.','<b>Messaging strangers on LinkedIn</b> with no way to tell who is active, hiring or local.'],
   made:'One side panel, on the job page you\'re already looking at. It gives a sponsorship verdict (likely yes, ask first, or skip) using the posting and the company\'s real H-1B filings, a resume match score with the keywords you\'re missing, and the people most likely to reply, with a message that sounds like you.',

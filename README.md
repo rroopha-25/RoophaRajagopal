@@ -42,6 +42,7 @@ Each project gets a screen of its own. A thin line runs down the left side and f
 | Why is a Medium in one store a Large in the next? | **SizeKey**: one size profile for the whole family, across every brand |
 | What if a toddler could bang on a laptop and nothing broke? | **Tiny Keys**: a safe keyboard playground for ages 1 to 3 |
 | Why apply to jobs that could never sponsor you? | **Pathfinder**: a Chrome extension for international job seekers |
+| What if screen time could help a toddler learn to write? | **Little Letters**: a calm tracing app for ages 1 to 4, in four languages |
 | What if a letter could wait years for the right moment? | **Lettertide**: letters to future you, to loved ones, or to Santa |
 | How do you tell a billion people why they light a lamp? | **The Story of Light**: Diwali told in Pattachitra paintings |
 | Why can't a grocery app shop for your doctor's advice? | **Health-Aware Grocery**: a design case study |
