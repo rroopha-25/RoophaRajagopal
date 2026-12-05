@@ -400,7 +400,7 @@ body.lock{overflow:hidden}
   <div><h2>I also write letters</h2><p style="margin-top:14px">To the people I love, and to the girl I used to be. On Medium and on my Substack, Roo in Wonderland.</p></div>
   <div>
     <ul class="letters" id="letters-list">
-      <li><a href="https://medium.com/@rroopha2026/what-if-everything-is-actually-working-out-for-you-0e4724922c4e"><b>What If Everything Is Actually Working Out for You?</b><span>Dec 2026 · Medium</span></a></li>
+      <li data-t="2026-12-05"><a href="https://medium.com/@rroopha2026/what-if-everything-is-actually-working-out-for-you-0e4724922c4e"><b>What If Everything Is Actually Working Out for You?</b><span>Dec 2026 · Medium</span></a></li>
       <li><a href="https://medium.com/@rroopha2026/what-if-we-took-life-a-little-less-literally-84a2e7369b3d"><b>What If We Took Life a Little Less Literally?</b><span>Nov 2026 · Medium</span></a></li>
       <li><a href="https://medium.com/@rroopha2026/the-intelligence-of-stillness-ce1e9b77d343"><b>The Intelligence of Stillness</b><span>Nov 2026 · Medium</span></a></li>
     </ul>
@@ -635,7 +635,8 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const when=d=>{const t=new Date(String(d).replace(' ','T')+'Z');return isNaN(t)?0:t.getTime()};
 const fmt=ms=>ms?new Date(ms).toLocaleDateString('en-US',{month:'short',year:'numeric'}):'';
 Promise.all(feeds.map(([src,url])=>fetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(url)).then(r=>r.ok?r.json():null).then(d=>d&&d.status==='ok'&&Array.isArray(d.items)?d.items.map(it=>({src,title:it.title,link:String(it.link).split('?')[0],t:when(it.pubDate)})):[]).catch(()=>[]))).then(all=>{
- const items=all.flat().filter(x=>x.title&&x.link).sort((a,b)=>b.t-a.t).slice(0,3);
+ const pinned=[...list.querySelectorAll('li[data-t]')].map(li=>{const a=li.querySelector('a');return {src:'Medium',title:a.querySelector('b').textContent,link:a.getAttribute('href'),t:new Date(li.dataset.t+'T00:00:00Z').getTime()}});
+ const seen=new Set();const items=pinned.concat(all.flat()).filter(x=>x.title&&x.link&&!seen.has(x.link)&&seen.add(x.link)).sort((a,b)=>b.t-a.t).slice(0,3);
  if(!items.length)return;
  list.innerHTML=items.map(it=>`<li><a href="${esc(it.link)}"><b>${esc(it.title)}</b><span>${fmt(it.t)} · ${it.src}</span></a></li>`).join('');
 });
